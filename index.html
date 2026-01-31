@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffebee;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        img {
+            max-width: 300px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d32f2f;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+
+        #celebration {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content" class="container">
+        <img id="display-gif" src="https://i.pinimg.com/originals/01/5c/71/015c7160ca0b67169227632d98d2e33f.gif" alt="Minion Heart">
+        
+        <h1 id="question">Will you be my Valentine?</h1>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="celebration" class="container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDRjNzhjYjY0ZDI0ZTJlYmY5ZjU0ZDRmNGYyYjU3ZDRiZjRjZTliZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/11sBLVxNs7v6WA/giphy.gif" alt="Happy Minions">
+        <h1 style="color: #4caf50;">Yay! See you soon! ❤️</h1>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainContent = document.getElementById('main-content');
+        const celebration = document.getElementById('celebration');
+        
+        const noTexts = [
+            "No", 
+            "Are you sure?", 
+            "Pookie please...", 
+            "Come on, try Yes!", 
+            "Last chance!", 
+            "Really?!", 
+            "Don't do this to me", 
+            "I'm gonna cry..."
+        ];
+        
+        let noCount = 0;
+        let yesSize = 1.2;
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            
+            // Change "No" button text
+            if (noCount < noTexts.length) {
+                noBtn.innerText = noTexts[noCount];
+            } else {
+                noBtn.innerText = "You're mean! :(";
+            }
+
+            // Make "Yes" button bigger
+            yesSize += 0.5; 
+            yesBtn.style.fontSize = yesSize + 'rem';
+            yesBtn.style.padding = (15 + (noCount * 10)) + 'px ' + (30 + (noCount * 20)) + 'px';
+        });
+
+        yesBtn.addEventListener('click', () => {
+            mainContent.style.display = 'none';
+            celebration.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
